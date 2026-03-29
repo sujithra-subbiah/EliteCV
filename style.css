@@ -1,0 +1,307 @@
+/* 🌈 EliteCV Premium Styles */
+:root {
+    --primary: #6366f1; /* Indigo */
+    --secondary: #f472b6; /* Pink */
+    --bg-dark: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --text-light: #f8fafc;
+    --paper-white: #ffffff;
+    --preview-bg: #1e293b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    overflow: hidden; 
+}
+
+.app-container {
+    display: grid;
+    grid-template-columns: 450px 1fr;
+    height: 100vh;
+}
+
+/* 🛠️ Editor Side (Left) */
+.editor-side {
+    background: var(--bg-dark);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    padding-bottom: 100px; /* Space for sticky bar */
+    overflow-y: auto;
+    position: relative;
+}
+
+.editor-header { margin-bottom: 2rem; }
+.editor-header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+.editor-header span { color: var(--primary); text-shadow: 0 0 15px var(--primary); }
+
+/* Form Styling */
+.form-section {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.form-section h3 { margin-bottom: 1rem; color: var(--secondary); display: flex; align-items: center; gap: 10px; }
+
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+input, textarea {
+    width: 100%; padding: 12px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px; color: white; outline: none; font-size: 0.9rem; margin-bottom: 8px;
+}
+
+input:focus, textarea:focus { border-color: var(--primary); }
+textarea { height: 80px; resize: none; grid-column: span 2; }
+
+.add-btn {
+    width: 100%; padding: 10px;
+    background: rgba(99, 102, 241, 0.1);
+    color: #818cf8; border: 2px dashed rgba(99, 102, 241, 0.3);
+    border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s;
+}
+
+/* 📄 Preview Side (Right) */
+.preview-side {
+    background: var(--preview-bg);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 3rem;
+    overflow-y: auto;
+    transition: 0.4s ease-in-out;
+}
+
+.resume-paper {
+    background: white;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 40px;
+    color: #334155;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* 🚀 Actions Bar (Desktop & Mobile Base) */
+.actions {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    background: var(--bg-dark);
+    padding: 1.5rem 0;
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+}
+
+.download-btn, .theme-btn, .view-toggle-btn {
+    flex: 1; padding: 12px; border-radius: 10px; border: none;
+    cursor: pointer; font-weight: 600; display: flex;
+    align-items: center; justify-content: center; gap: 8px;
+    transition: 0.3s; color: white;
+}
+
+.download-btn { background: var(--primary); }
+.theme-btn { background: #334155; }
+.view-toggle-btn { display: none; background: #1e293b; } /* Desktop-la hide */
+
+/* 🎭 Modal */
+.modal-overlay {
+    position: fixed;
+    bottom: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none; align-items: flex-end; z-index: 9999;
+}
+
+.modal-content {
+    background: var(--bg-dark);
+    width: 100%; height: 60vh;
+    border-top: 3px solid var(--primary);
+    padding: 2rem; border-radius: 25px 25px 0 0;
+    overflow-y: auto; position: relative;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.template-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px; margin-top: 20px;
+}
+
+.temp-card {
+    background: #1e293b; padding: 10px; border-radius: 10px;
+    text-align: center; cursor: pointer; border: 2px solid transparent;
+}
+
+.temp-card.active { border-color: var(--primary); }
+
+/* 📱 Mobile Responsive Styles */
+@media (max-width: 900px) {
+    .app-container { grid-template-columns: 1fr; }
+    
+    .editor-side { padding: 1.2rem; }
+
+    .preview-side {
+        position: fixed;
+        top: 0; right: -100%; /* Initially hidden */
+        width: 100%; height: 100%;
+        z-index: 2000; padding: 1rem;
+    }
+
+    .preview-side.active { right: 0; }
+
+    .resume-paper { width: 100%; height: auto; padding: 20px; }
+
+    /* Bottom Sticky Tab Bar */
+    .actions {
+        position: fixed; bottom: 0; left: 0;
+        height: 75px; padding: 10px;
+        flex-direction: row; justify-content: space-around;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 -5px 20px rgba(0,0,0,0.4);
+    }
+
+    .view-toggle-btn { display: flex; flex-direction: column; font-size: 0.7rem; }
+    .theme-btn, .download-btn { flex-direction: column; font-size: 0.7rem; background: transparent; }
+    
+    .theme-btn i, .download-btn i, .view-toggle-btn i { font-size: 1.5rem; margin-bottom: 4px; }
+    .view-toggle-btn i { color: var(--secondary); }
+    .theme-btn i { color: #94a3b8; }
+    .download-btn i { color: var(--primary); }
+
+    .mobile-close-btn {
+        display: flex; position: absolute;
+        top: 15px; right: 15px; width: 40px; height: 40px;
+        background: var(--primary); color: white; border-radius: 50%;
+        justify-content: center; align-items: center; border: none; z-index: 2100;
+    }
+}
+
+/* 🖨️ Print Style */
+@media print {
+    body * { visibility: hidden; }
+    #resumeRender, #resumeRender * { visibility: visible; }
+    #resumeRender { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
+}
+/* 🚀 Actions Bar - Desktop-la Left Side Panel kulla bottom-la irukanum */
+.editor-side {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100vh;
+}
+
+.form-wizard {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+.actions {
+    position: sticky;
+    bottom: -2rem; /* Panel-ku ulleye bottom-la fixed-ah irukkum */
+    background: var(--bg-dark);
+    padding: 1.5rem 0;
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: auto;
+}
+
+/* Mobile Close X Button - Sirusaki, style panni irukkaen */
+/* Mobile Close X Button - Initial-ah theriya koodaadhu */
+.mobile-close-btn {
+    display: none; /* Idhai 'none' nu maathunga */
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    background: rgba(15, 23, 42, 0.9);
+    color: white;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    z-index: 2500;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Hover effect for better feel */
+.mobile-close-btn:active {
+    transform: scale(0.9);
+    background: var(--primary);
+}
+/* --- 🎭 THEME ENGINE: 10 UNIQUE STYLES --- */
+
+/* 1. Modern Indigo */
+.modern-theme { border-top: 10px solid #6366f1 !important; }
+.modern-theme h3 { color: #6366f1 !important; border-bottom: 2px solid #e2e8f0; }
+
+/* 2. Classic Pro */
+.classic-theme { font-family: 'Georgia', serif !important; padding: 50px !important; }
+.classic-theme h1 { text-align: center; border-bottom: 2px solid #333; }
+.classic-theme h3 { text-transform: uppercase; border-bottom: 1px solid #333; }
+
+/* 3. Tech Dark */
+.tech-theme { background: #0f172a !important; color: #22c55e !important; font-family: 'Courier New', monospace !important; }
+.tech-theme h1, .tech-theme h3 { color: #22c55e !important; text-shadow: 0 0 5px #22c55e; }
+.tech-theme .resume-section { border-left: 3px solid #22c55e; padding-left: 15px; }
+
+/* 4. Executive Gold */
+.executive-theme { border-left: 15px solid #b8860b !important; }
+.executive-theme h1 { color: #b8860b !important; }
+.executive-theme h3 { background: #fef3c7; color: #92400e !important; padding: 5px 10px; }
+
+/* 5. Minimalist */
+.minimal-theme { padding: 60px !important; line-height: 1.6; }
+.minimal-theme h1 { font-weight: 300; letter-spacing: 2px; text-align: right; }
+.minimal-theme h3 { color: #64748b !important; font-size: 0.9rem; border-left: 4px solid #cbd5e1; padding-left: 10px; }
+
+/* 6. Elegant */
+.elegant-theme { border: 20px solid #f8fafc !important; outline: 1px solid #e2e8f0; }
+.elegant-theme h1 { font-family: 'Playfair Display', serif; font-style: italic; color: #1e293b; }
+.elegant-theme h3 { text-align: center; color: #475569 !important; letter-spacing: 3px; }
+
+/* 7. Bold & Blocky */
+.bold-theme h1 { background: #000; color: #fff !important; padding: 10px; display: inline-block; }
+.bold-theme h3 { background: #f1f5f9; border: 2px solid #000; padding: 5px; }
+
+/* 8. Creative */
+.creative-theme { background: linear-gradient(135deg, #fdf2f8 0%, #ffffff 100%) !important; }
+.creative-theme h1 { color: #db2777 !important; text-decoration: underline wavy #f472b6; }
+.creative-theme h3 { color: #9333ea !important; }
+
+/* 9. Compact */
+.compact-theme { font-size: 0.85rem !important; padding: 30px !important; }
+.compact-theme .resume-section { margin-bottom: 8px; }
+.compact-theme h3 { margin-bottom: 5px; background: #eee; padding: 2px 8px; }
+
+/* 10. Fresher Special (Clean & Entry Level) */
+.fresher-theme { border-top: 8px solid #0ea5e9; }
+.fresher-theme h1 { color: #0369a1 !important; }
+.fresher-theme h3 { color: #0ea5e9 !important; display: flex; align-items: center; gap: 10px; }
+.fresher-theme h3::after { content: ""; flex: 1; height: 1px; background: #bae6fd; }
+
+/* Modal Preview Colors (Small circles in selector) */
+.temp-card:nth-child(1) .temp-preview { background: #6366f1; }
+.temp-card:nth-child(2) .temp-preview { background: #475569; }
+.temp-card:nth-child(3) .temp-preview { background: #22c55e; }
+.temp-card:nth-child(4) .temp-preview { background: #b8860b; }
+.temp-card:nth-child(5) .temp-preview { background: #94a3b8; }
+.temp-card:nth-child(6) .temp-preview { background: #1e293b; }
+.temp-card:nth-child(7) .temp-preview { background: #000000; }
+.temp-card:nth-child(8) .temp-preview { background: #db2777; }
+.temp-card:nth-child(9) .temp-preview { background: #64748b; }
+.temp-card:nth-child(10) .temp-preview { background: #0ea5e9; }

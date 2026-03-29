@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteCV | Premium Resume Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="editor-side">
+            <header class="editor-header">
+                <h1>Elite<span>CV</span></h1>
+                <p>Build a career-ready resume in minutes.</p>
+            </header>
+
+            <div class="form-wizard">
+                <section class="form-section">
+                    <h3><i class='bx bxs-user-circle'></i> Personal Details</h3>
+                    <div class="input-grid">
+                        <input type="text" id="fullName" placeholder="Full Name" oninput="updatePreview()">
+                        <input type="text" id="jobTitle" placeholder="Job Title" oninput="updatePreview()">
+                        <input type="email" id="email" placeholder="Email Address" oninput="updatePreview()">
+                        <input type="tel" id="phone" placeholder="Phone Number" oninput="updatePreview()">
+                        <input type="text" id="location" placeholder="City, Country" oninput="updatePreview()">
+                        <input type="text" id="linkedin" placeholder="LinkedIn URL" oninput="updatePreview()">
+                        <input type="text" id="github" placeholder="GitHub/Portfolio URL" oninput="updatePreview()" style="grid-column: span 2;">
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <h3><i class='bx bxs-quote-left'></i> Professional Summary</h3>
+                    <textarea id="summaryInput" placeholder="Briefly describe your expertise and career goals..." oninput="updatePreview()"></textarea>
+                </section>
+
+                <section class="form-section">
+                    <h3><i class='bx bxs-zap'></i> Technical Skills</h3>
+                    <input type="text" id="skillsInput" placeholder="e.g. Python, React, SQL, AWS" oninput="updatePreview()">
+                </section>
+
+                <section class="form-section">
+                    <h3><i class='bx bxs-folder-open'></i> Projects</h3>
+                    <div id="projectList">
+                        <div class="dynamic-input">
+                            <input type="text" placeholder="Project Name" class="proj-title" oninput="updatePreview()">
+                            <input type="text" placeholder="Tech Stack" class="proj-tech" oninput="updatePreview()">
+                            <textarea placeholder="Key features..." class="proj-desc" oninput="updatePreview()"></textarea>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addProject()"><i class='bx bx-plus'></i> Add Project</button>
+                </section>
+
+                <section class="form-section">
+                    <h3><i class='bx bxs-briefcase'></i> Work Experience</h3>
+                    <div id="experienceList">
+                        <div class="dynamic-input">
+                            <input type="text" placeholder="Company Name" class="exp-title" oninput="updatePreview()">
+                            <input type="text" placeholder="Role" class="exp-subtitle" oninput="updatePreview()">
+                            <textarea placeholder="Responsibilities" class="exp-desc" oninput="updatePreview()"></textarea>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addExperience()"><i class='bx bx-plus'></i> Add Experience</button>
+                </section>
+
+                <section class="form-section">
+                    <h3><i class='bx bxs-award'></i> Certifications</h3>
+                    <textarea id="certInput" placeholder="e.g. Oracle Cloud (2024)" oninput="updatePreview()"></textarea>
+                </section>
+
+                <section class="form-section">
+                    <h3><i class='bx bxs-graduation'></i> Education</h3>
+                    <div id="educationList">
+                        <div class="dynamic-input">
+                            <input type="text" placeholder="Degree" class="edu-title" oninput="updatePreview()">
+                            <input type="text" placeholder="University" class="edu-subtitle" oninput="updatePreview()">
+                            <input type="text" placeholder="Year & %" class="edu-desc" oninput="updatePreview()">
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addEducation()"><i class='bx bx-plus'></i> Add Education</button>
+                </section>
+
+                <section class="form-section">
+                    <h3><i class='bx bxs-heart'></i> Hobbies</h3>
+                    <input type="text" id="hobbiesInput" placeholder="e.g. Photography, Coding" oninput="updatePreview()">
+                </section>
+            </div>
+
+            <div class="actions">
+                <button class="theme-btn" onclick="openTemplateModal()">
+                    <i class='bx bxs-grid-alt'></i> <span>Templates</span>
+                </button>
+                
+                <button id="viewToggleBtn" class="view-toggle-btn" onclick="toggleMobilePreview()">
+                    <i class='bx bxs-show'></i> <span>View</span>
+                </button>
+                
+                <button class="download-btn" onclick="downloadPDF()">
+                    <i class='bx bxs-download'></i> <span>Download</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="preview-side">
+            <button class="mobile-close-btn" onclick="toggleMobilePreview()">
+                <i class='bx bx-x'></i>
+            </button>
+            <div id="resumeRender" class="resume-paper">
+                </div>
+        </main>
+    </div>
+c
+    <div id="templateModal" class="modal-overlay">
+        <div class="modal-content template-selector">
+            <span class="close-modal" onclick="closeTemplateModal()">&times;</span>
+            <h2>Choose Your Style ✨</h2>
+            <div class="template-grid">
+                <div class="temp-card active" onclick="setTemplate('modern')"><div class="temp-preview"></div><p>Modern Indigo</p></div>
+                <div class="temp-card" onclick="setTemplate('classic')"><div class="temp-preview"></div><p>Classic Pro</p></div>
+                <div class="temp-card" onclick="setTemplate('tech')"><div class="temp-preview"></div><p>Tech Dark</p></div>
+                <div class="temp-card" onclick="setTemplate('executive')"><div class="temp-preview"></div><p>Executive Gold</p></div>
+                <div class="temp-card" onclick="setTemplate('minimal')"><div class="temp-preview"></div><p>Minimalist</p></div>
+                <div class="temp-card" onclick="setTemplate('elegant')"><div class="temp-preview"></div><p>Elegant</p></div>
+                <div class="temp-card" onclick="setTemplate('bold')"><div class="temp-preview"></div><p>Bold & Blocky</p></div>
+                <div class="temp-card" onclick="setTemplate('creative')"><div class="temp-preview"></div><p>Creative</p></div>
+                <div class="temp-card" onclick="setTemplate('compact')"><div class="temp-preview"></div><p>Compact</p></div>
+                <div class="temp-card" onclick="setTemplate('fresher')"><div class="temp-preview"></div><p>Fresher Spcl</p></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
